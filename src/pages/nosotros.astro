@@ -1,0 +1,79 @@
+
+---
+import Layout from "../layouts/Layout.astro";
+import Beneficio from "../components/Beneficio.astro";
+---
+
+<Layout
+  titulo="Nosotros"
+  descripcion="Conoce más sobre Tienda Austro"
+>
+  <section class="nosotros">
+    <h1>Sobre Tienda Austro</h1>
+
+    <p class="introduccion">
+      Somos una tienda dedicada a compartir la riqueza cultural
+      del Austro ecuatoriano mediante productos artesanales
+      elaborados por manos talentosas de nuestra región.
+    </p>
+
+    <h2>Nuestro propósito</h2>
+
+    <p>
+      Queremos dar a conocer las tradiciones, técnicas y creatividad
+      de los artesanos ecuatorianos, ofreciendo productos que
+      representan nuestra identidad cultural.
+    </p>
+
+    <h2>¿Por qué elegirnos?</h2>
+
+    <div class="grilla">
+      <Beneficio
+        icono="🚚"
+        titulo="Envíos"
+        texto="Realizamos envíos dentro de Cuenca."
+      />
+
+      <Beneficio
+        icono="🧵"
+        titulo="Artesanía"
+        texto="Productos inspirados en las tradiciones del Austro."
+      />
+
+      <Beneficio
+        icono="🤝"
+        titulo="Confianza"
+        texto="Valoramos la calidad y el trabajo artesanal."
+      />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .nosotros {
+    padding: 20px 0;
+  }
+
+  h1 {
+    color: var(--principal);
+    font-size: 2.3rem;
+  }
+
+  h2 {
+    margin-top: 35px;
+  }
+
+  .introduccion {
+    font-size: 1.15rem;
+    color: var(--suave);
+    max-width: 800px;
+  }
+
+  .nosotros > p {
+    max-width: 800px;
+  }
+
+  .grilla {
+    margin-top: 24px;
+  }
+</style>

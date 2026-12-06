@@ -1,0 +1,100 @@
+
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import Beneficio from "../components/Beneficio.astro";
+import { productos } from "../data/productos.js";
+
+const destacados = productos.filter((producto) => producto.destacado);
+---
+
+<Layout
+  titulo="Inicio"
+  descripcion="Bienvenido a Tienda Austro, artesanías del Ecuador"
+>
+  <section class="portada">
+    <h1>Descubre la esencia del Austro</h1>
+
+    <p>
+      Conoce nuestra colección de productos artesanales
+      inspirados en la cultura y tradición ecuatoriana.
+    </p>
+
+    <a href="/productos" class="boton">
+      Explorar productos
+    </a>
+  </section>
+
+  <section class="seccion">
+    <h2>Productos destacados</h2>
+
+    <div class="grilla">
+      {destacados.map((producto) => (
+        <ProductCard {...producto} />
+      ))}
+    </div>
+
+    <div class="centrado">
+      <a href="/productos" class="boton">
+        Ver todos los productos
+      </a>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <h2>¿Por qué elegir Tienda Austro?</h2>
+
+    <div class="grilla">
+      <Beneficio
+        icono="🚚"
+        titulo="Envíos"
+        texto="Envíos dentro de Cuenca."
+      />
+
+      <Beneficio
+        icono="🎨"
+        titulo="Tradición"
+        texto="Artesanías inspiradas en nuestra cultura."
+      />
+
+      <Beneficio
+        icono="⭐"
+        titulo="Calidad"
+        texto="Productos elaborados con dedicación."
+      />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .portada {
+    background: var(--paja);
+    padding: 55px 30px;
+    border-radius: var(--radio);
+    text-align: center;
+  }
+
+  .portada h1 {
+    color: var(--principal);
+    font-size: 2.5rem;
+  }
+
+  .portada p {
+    color: var(--suave);
+    max-width: 600px;
+    margin: 15px auto 25px;
+  }
+
+  .seccion {
+    margin-top: 45px;
+  }
+
+  .seccion h2 {
+    margin-bottom: 24px;
+  }
+
+  .centrado {
+    text-align: center;
+    margin-top: 30px;
+  }
+</style>
