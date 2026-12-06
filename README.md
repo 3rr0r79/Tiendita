@@ -47,3 +47,6 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 "# Tiendita"
 
 Por Carlos Solis
+
+<img width="388" height="583" alt="image" src="https://github.com/user-attachments/assets/63baee6d-9329-46e2-9e2b-d7d54a691812" />
+
