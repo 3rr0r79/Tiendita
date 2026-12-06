@@ -46,6 +46,6 @@ All commands are run from the root of the project, from a terminal:
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
 "# Tiendita"
 
-Por Carlos Solis
-Vercel: [https://tiendita-wheat-kappa.vercel.app/productos](url)
+Por Carlos Solis <br>
+Vercel: https://tiendita-wheat-kappa.vercel.app/productos <br>
 <img width="388" height="583" alt="image" src="https://github.com/user-attachments/assets/63baee6d-9329-46e2-9e2b-d7d54a691812" />
