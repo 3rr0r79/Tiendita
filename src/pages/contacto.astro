@@ -1,0 +1,121 @@
+
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout titulo="Contacto">
+
+  <div class="contacto-grid">
+
+    <section class="informacion">
+      <h2>Contáctanos</h2>
+      <p>
+        ¿Tienes alguna pregunta sobre nuestros productos?
+        Estamos disponibles para ayudarte.
+      </p>
+
+      <p><strong>Correo:</strong> contacto@tiendaaustro.ec</p>
+      <p><strong>Teléfono:</strong> 099 999 9999</p>
+    </section>
+
+    <section class="formulario">
+      <h2>Envíanos un mensaje</h2>
+
+      <form>
+        <label for="nombre">Nombre:</label>
+        <input id="nombre" type="text" placeholder="Tu nombre" />
+
+        <label for="correo">Correo:</label>
+        <input id="correo" type="email" placeholder="Tu correo" />
+
+        <label for="mensaje">Mensaje:</label>
+        <textarea id="mensaje" rows="5" placeholder="Escribe tu mensaje"></textarea>
+
+        <button type="submit">Enviar mensaje</button>
+      </form>
+    </section>
+
+    <aside class="lateral">
+      <h2>Información adicional</h2>
+
+      <h3>Ubicación</h3>
+      <p>Cuenca, Ecuador.</p>
+
+      <h3>Horario</h3>
+      <p>Lunes a viernes: 09:00 - 17:00</p>
+
+      <h3>Redes sociales</h3>
+      <p>Conoce nuestras novedades y productos.</p>
+    </aside>
+
+  </div>
+
+</Layout>
+
+<style>
+  .contacto-grid {
+    display: grid;
+
+    grid-template-areas:
+      "informacion lateral"
+      "formulario lateral";
+
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 24px;
+    width: 100%;
+  }
+
+  .informacion {
+    grid-area: informacion;
+    min-width: 0;
+  }
+
+  .formulario {
+    grid-area: formulario;
+    min-width: 0;
+  }
+
+  .lateral {
+    grid-area: lateral;
+    min-width: 0;
+    background: var(--paja);
+    padding: 24px;
+    border-radius: var(--radio);
+  }
+
+  .formulario form {
+    display: grid;
+    gap: 12px;
+  }
+
+  .formulario input,
+  .formulario textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font: inherit;
+  }
+
+  .formulario button {
+    background: var(--principal);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  /* Adaptación para celulares */
+  @media (max-width: 700px) {
+    .contacto-grid {
+      grid-template-areas:
+        "informacion"
+        "formulario"
+        "lateral";
+
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
