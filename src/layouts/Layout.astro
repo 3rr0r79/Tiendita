@@ -23,7 +23,7 @@ const { titulo, descripcion = "Artesanías de Cuenca y del Austro ecuatoriano" }
   <body>
     <Header />
 
-    <main class="contenedor">
+    <main class="contenido">
       <!-- Aquí "cae" el contenido de cada página -->
       <slot />
     </main>
@@ -49,12 +49,46 @@ const { titulo, descripcion = "Artesanías de Cuenca y del Austro ecuatoriano" }
     box-sizing: border-box;
   }
 
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 16px;
+  }
+
   body {
     margin: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-areas:
+      "encabezado"
+      "contenido"
+      "pie";
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
     font-family: system-ui, "Segoe UI", Arial, sans-serif;
     background: var(--fondo);
     color: var(--texto);
     line-height: 1.6;
+  }
+
+  .encabezado { grid-area: encabezado; }
+
+  .contenido {
+    grid-area: contenido;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 20px 48px;
+  }
+
+  .pie { grid-area: pie; }
+
+  .seccion {
+    margin-bottom: 56px;
+  }
+
+  .seccion > h2 {
+    font-size: 1.6rem;
+    margin: 0 0 18px;
   }
 
   h1,
