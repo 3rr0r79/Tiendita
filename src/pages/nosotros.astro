@@ -2,6 +2,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Beneficio from "../components/Beneficio.astro";
+import Beneficios from "../components/secciones/Beneficios.astro";
 ---
 
 <Layout
@@ -26,26 +27,9 @@ import Beneficio from "../components/Beneficio.astro";
     </p>
 
     <h2>¿Por qué elegirnos?</h2>
+    
+    <Beneficios />
 
-    <div class="grilla">
-      <Beneficio
-        icono="🚚"
-        titulo="Envíos"
-        texto="Realizamos envíos dentro de Cuenca."
-      />
-
-      <Beneficio
-        icono="🧵"
-        titulo="Artesanía"
-        texto="Productos inspirados en las tradiciones del Austro."
-      />
-
-      <Beneficio
-        icono="🤝"
-        titulo="Confianza"
-        texto="Valoramos la calidad y el trabajo artesanal."
-      />
-    </div>
   </section>
 </Layout>
 

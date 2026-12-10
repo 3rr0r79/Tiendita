@@ -1,3 +1,4 @@
+
 ---
 // Beneficios.astro · Sección "¿Por qué comprar aquí?"
 // Los datos están en un arreglo: agregar un beneficio es agregar una línea.
@@ -10,7 +11,9 @@ const beneficios = [
 
 <section class="seccion" id="beneficios">
   <h2>¿Por qué comprar en Tienda Austro?</h2>
-  <div class="beneficios">
+
+  <!-- Utilizamos la grilla que ya existe en Layout.astro -->
+  <div class="grilla beneficios">
     {
       beneficios.map((b) => (
         <article class="beneficio">
@@ -22,3 +25,41 @@ const beneficios = [
     }
   </div>
 </section>
+
+<style>
+  /* Tarjetas de beneficios */
+  .beneficio {
+    background: var(--tarjeta);
+    padding: 26px 24px;
+    border-radius: var(--radio);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  /* Iconos */
+  .icono {
+    display: block;
+    font-size: 2rem;
+    margin-bottom: 16px;
+  }
+
+  /* Títulos */
+  .beneficio h3 {
+    color: var(--texto);
+    font-size: 1.15rem;
+    margin: 0 0 12px;
+  }
+
+  /* Descripciones */
+  .beneficio p {
+    color: var(--suave);
+    margin: 0;
+  }
+
+  /* Animación */
+  .beneficio:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.10);
+  }
+</style>
