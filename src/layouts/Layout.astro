@@ -210,4 +210,60 @@ const { titulo, descripcion = "Artesanías de Cuenca y del Austro ecuatoriano" }
 .pie p {
   margin: 4px 0;
 }
+
+/* =====================================
+   HEADER RESPONSIVE
+   Adaptación para celulares
+===================================== */
+
+@media (max-width: 700px) {
+
+  /* Colocamos el logo encima del menú */
+  .barra {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+  }
+
+  /* El menú ocupa todo el ancho */
+  nav {
+    width: 100%;
+  }
+
+  /* Permitimos que los enlaces bajen de línea */
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  /* Reducimos el espacio de los enlaces */
+  .menu a {
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Celulares pequeños */
+@media (max-width: 380px) {
+
+  /* Dos columnas para los cuatro enlaces */
+  .menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .menu li {
+    width: 100%;
+  }
+
+  .menu a {
+    display: block;
+    text-align: center;
+  }
+}
+
 </style>
