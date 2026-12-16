@@ -1,0 +1,47 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import Sidebar from "../../components/Sidebar.astro";
+import Migas from "../../components/Migas.astro";
+import { productos, categorias, crearSlug } from "../../data/productos.js";
+
+export function getStaticPaths() {
+  return categorias.map((categoria) => ({
+    params: { slug: crearSlug(categoria) },
+    props: { categoria },
+  }));
+}
+
+const { categoria } = Astro.props;
+const deEsta = productos.filter((p) => p.categoria === categoria);
+---
+<Layout titulo={categoria} descripcion={`Productos artesanales de la categoría ${categoria} en Tienda Austro.`}>
+  <Migas pasos={[
+    { texto: "Inicio", href: "/" },
+    { texto: "Productos", href: "/productos" },
+    { texto: categoria },
+  ]} />
+  <div class="catalogo-categoria">
+    <header class="encabezado-categoria">
+      <h1>{categoria}</h1>
+      <p>{deEsta.length} {deEsta.length === 1 ? "producto disponible" : "productos disponibles"} en esta categoría.</p>
+    </header>
+    <Sidebar />
+    <section class="resultados" aria-label={`Productos de ${categoria}`}>
+      {deEsta.length > 0 ? (
+        <div class="grilla">{deEsta.map((producto) => <ProductCard {...producto} />)}</div>
+      ) : (
+        <p>Pronto tendremos productos en esta categoría.</p>
+      )}
+    </section>
+  </div>
+</Layout>
+<style>
+  .catalogo-categoria { display: grid; grid-template-columns: 240px minmax(0,1fr); grid-template-areas: "titulo titulo" "lateral resultados"; gap: 8px 32px; align-items: start; }
+  .encabezado-categoria { grid-area: titulo; }
+  .encabezado-categoria h1 { margin-bottom: 6px; }
+  .encabezado-categoria p { color: var(--suave); margin-top: 0; }
+  .catalogo-categoria :global(.lateral) { grid-area: lateral; }
+  .resultados { grid-area: resultados; min-width: 0; }
+  @media (max-width: 800px) { .catalogo-categoria { grid-template-columns: minmax(0,1fr); grid-template-areas: "titulo" "lateral" "resultados"; row-gap: 20px; } }
+</style>

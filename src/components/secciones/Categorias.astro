@@ -20,7 +20,7 @@ const tarjetas = categorias.map((nombre) => {
   <div class="categorias">
     {
       tarjetas.map((cat) => (
-        <a class="categoria" href={`/productos#${cat.slug}`}>
+        <a class="categoria" href={`/categoria/${cat.slug}`}>
           <img src={cat.imagen} alt="" width="400" height="300" loading="lazy" />
           <span class="nombre">{cat.nombre}</span>
           <span class="cantidad">

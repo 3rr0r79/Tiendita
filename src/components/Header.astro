@@ -1,36 +1,22 @@
 ---
-// Header.astro · Encabezado con logo y menú de navegación
-// Astro.url.pathname nos dice en qué página estamos,
-// así marcamos el enlace activo sin escribirlo a mano.
-// replace quita la "/" final: "/productos/" → "/productos" ("/" queda igual)
-const rutaActual = Astro.url.pathname.replace(/(.)\/$/, "$1");
-
-const enlaces = [
-  { texto: "Inicio", href: "/" },
-  { texto: "Productos", href: "/productos" },
-  { texto: "Nosotros", href: "/nosotros" },
-  { texto: "Contacto", href: "/contacto" },
-];
+import { menuPrincipal, esActivo } from "../data/navegacion.js";
+const rutaActual = Astro.url.pathname;
 ---
-
 <header class="encabezado">
   <div class="barra">
-    <a class="marca" href="/">
+    <a class="marca" href="/" aria-label="Tienda Austro, inicio">
       <img src="/favicon.svg" alt="" width="36" height="36" />
       <span>Tienda Austro</span>
     </a>
-
-    <nav aria-label="Principal">
+    <nav aria-label="Navegación principal">
       <ul class="menu">
-        {
-          enlaces.map((enlace) => (
-            <li>
-              <a href={enlace.href} class={rutaActual === enlace.href ? "activo" : ""}>
-                {enlace.texto}
-              </a>
-            </li>
-          ))
-        }
+        {menuPrincipal.map((enlace) => (
+          <li>
+            <a href={enlace.href} class={esActivo(enlace.href, rutaActual) ? "activo" : ""} aria-current={esActivo(enlace.href, rutaActual) ? "page" : undefined}>
+              {enlace.texto}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
   </div>
