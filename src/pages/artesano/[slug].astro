@@ -1,0 +1,38 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Migas from "../../components/Migas.astro";
+import { artesanos } from "../../data/artesanos.js";
+
+export function getStaticPaths() {
+  return artesanos.map((artesano) => ({
+    params: { slug: artesano.slug },
+    props: { artesano },
+  }));
+}
+
+const { artesano } = Astro.props;
+---
+<Layout titulo={artesano.nombre} descripcion={artesano.descripcion}>
+  <Migas pasos={[
+    { texto: "Inicio", href: "/" },
+    { texto: "Nuestros artesanos", href: "/#artesanos" },
+    { texto: artesano.nombre },
+  ]} />
+  <article class="perfil seccion">
+    <p class="sobrelinea">Artesanos del Austro ecuatoriano</p>
+    <h1>{artesano.nombre}</h1>
+    <div class="datos">
+      <p><strong>Ciudad:</strong> {artesano.ciudad}</p>
+      <p><strong>Especialidad:</strong> {artesano.especialidad}</p>
+    </div>
+    <p class="descripcion">{artesano.descripcion}</p>
+    <a class="boton" href="/#artesanos">← Volver a nuestros artesanos</a>
+  </article>
+</Layout>
+<style>
+  .perfil { max-width: 780px; margin: 0 auto; background: var(--tarjeta); padding: clamp(24px, 5vw, 48px); border-radius: var(--radio); box-shadow: 0 4px 14px rgba(46,42,38,.07); }
+  .sobrelinea { color: var(--principal); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 8px 0 20px; }
+  .datos { display: flex; flex-wrap: wrap; gap: 12px 28px; padding: 12px 0; border-block: 1px solid #eee2d5; }
+  .descripcion { color: var(--suave); font-size: 1.1rem; margin: 24px 0; }
+</style>

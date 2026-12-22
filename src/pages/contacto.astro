@@ -1,10 +1,11 @@
 
 ---
 import Layout from "../layouts/Layout.astro";
+import Migas from "../components/Migas.astro";
 ---
 
 <Layout titulo="Contacto">
-
+  <Migas pasos={[{ texto: "Inicio", href: "/" }, { texto: "Contacto" }]} />
   <div class="contacto-grid">
 
     <section class="informacion">

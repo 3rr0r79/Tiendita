@@ -95,6 +95,24 @@ export const productos = [
         descripcion: "Cartera artesanal con diseño elegante, perfecta para el uso diario.",
         destacado: true,
     },
+    {
+        id: 10,
+        nombre: "Pulsera de cuero trenzado",
+        categoria: "Accesorios",
+        precio: 12.50,
+        imagen: "/img/pulsera.svg",
+        descripcion: "Pulsera elaborada artesanalmente con cuero trenzado, un accesorio sencillo y resistente.",
+        destacado: true,
+    },
+    {
+        id: 11,
+        nombre: "Plato decorativo de cerámica",
+        categoria: "Cerámica",
+        precio: 19.75,
+        imagen: "/img/plato.svg",
+        descripcion: "Plato decorativo de cerámica con motivos inspirados en la identidad cultural del Austro.",
+        destacado: false,
+    },
 ];
 // Convierte un texto en un "slug" para usarlo como id o ruta:
 // "Cerámica" → "ceramica" · "Joyería" → "joyeria"

@@ -2,12 +2,14 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Beneficios from "../components/secciones/Beneficios.astro";
+import Migas from "../components/Migas.astro";
 ---
 
 <Layout
   titulo="Nosotros"
   descripcion="Conoce más sobre Tienda Austro"
 >
+  <Migas pasos={[{ texto: "Inicio", href: "/" }, { texto: "Nosotros" }]} />
   <section class="nosotros">
     <h1>Sobre Tienda Austro</h1>
 

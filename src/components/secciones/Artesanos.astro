@@ -1,25 +1,8 @@
-
 ---
-const artesanos = [
-  {
-    nombre: "Taller de Cerámica Andina",
-    ciudad: "Cuenca",
-    especialidad: "Cerámica artesanal"
-  },
-  {
-    nombre: "Tejidos del Austro",
-    ciudad: "Gualaceo",
-    especialidad: "Tejidos y prendas de lana"
-  },
-  {
-    nombre: "Manos de Chordeleg",
-    ciudad: "Chordeleg",
-    especialidad: "Joyería artesanal"
-  }
-];
+import { artesanos } from "../../data/artesanos.js";
 ---
 
-<section class="seccion artesanos">
+<section class="seccion artesanos" id="artesanos">
   <h2>Nuestros artesanos</h2>
   <p>Conoce los talleres que mantienen vivas nuestras tradiciones.</p>
 
@@ -29,6 +12,7 @@ const artesanos = [
         <h3>{a.nombre}</h3>
         <p><strong>Ciudad:</strong> {a.ciudad}</p>
         <p><strong>Especialidad:</strong> {a.especialidad}</p>
+        <a class="enlace" href={`/artesano/${a.slug}`}>Conocer al artesano →</a>
       </article>
     ))}
   </div>
@@ -41,9 +25,7 @@ const artesanos = [
     border-radius: var(--radio);
     box-shadow: 0 4px 12px rgba(0,0,0,0.06);
   }
-
-  .tarjeta h3 {
-    color: var(--principal);
-    margin-top: 0;
-  }
+  .tarjeta h3 { color: var(--principal); margin-top: 0; }
+  .enlace { color: var(--principal); font-weight: 700; text-decoration: none; }
+  .enlace:hover { text-decoration: underline; }
 </style>

@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import { menuPrincipal } from "../data/navegacion.js";
 import { productos, categorias, crearSlug } from "../data/productos.js";
+import { artesanos } from "../data/artesanos.js";
 ---
 <Layout titulo="Mapa del sitio" descripcion="Encuentra las páginas, categorías y productos de Tienda Austro.">
   <section class="mapa seccion">
@@ -20,12 +21,16 @@ import { productos, categorias, crearSlug } from "../data/productos.js";
         <h2>Productos</h2>
         <ul>{productos.map((producto) => <li><a href={`/producto/${producto.id}`}>{producto.nombre}</a></li>)}</ul>
       </section>
+      <section>
+        <h2>Nuestros artesanos</h2>
+        <ul>{artesanos.map((artesano) => <li><a href={`/artesano/${artesano.slug}`}>{artesano.nombre}</a></li>)}</ul>
+      </section>
     </div>
   </section>
 </Layout>
 <style>
   .intro { color: var(--suave); }
-  .columnas { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; margin-top: 24px; }
+  .columnas { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 24px; margin-top: 24px; }
   .columnas section { background: var(--tarjeta); border-radius: var(--radio); padding: 20px; box-shadow: 0 4px 14px rgba(46,42,38,.07); }
   h2 { font-size: 1.15rem; margin-top: 0; }
   ul { margin: 0; padding-left: 20px; }

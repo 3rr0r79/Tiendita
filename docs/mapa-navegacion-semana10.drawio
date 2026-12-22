@@ -1,0 +1,19 @@
+<mxfile host="app.diagrams.net" modified="2026-12-21T21:00:00.000Z" agent="ChatGPT" version="24.7.17">
+  <diagram id="tienda-austro-s10" name="Mapa de navegación">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root><mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="home" value="NIVEL 0&#xa;INICIO /" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="650" y="40" width="220" height="70" as="geometry"/></mxCell>
+        <mxCell id="catalog" value="NIVEL 1&#xa;PRODUCTOS&#xa;/productos" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="350" y="190" width="220" height="80" as="geometry"/></mxCell>
+        <mxCell id="info" value="NIVEL 1&#xa;NOSOTROS · CONTACTO&#xa;MAPA DEL SITIO" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="930" y="190" width="260" height="80" as="geometry"/></mxCell>
+        <mxCell id="cats" value="NIVEL 2 · CATEGORÍAS&#xa;Sombreros · Cerámica · Joyería&#xa;Textiles · Accesorios&#xa;/categoria/[slug]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1"><mxGeometry x="90" y="380" width="300" height="105" as="geometry"/></mxCell>
+        <mxCell id="prods" value="NIVEL 3 · PRODUCTOS INDIVIDUALES&#xa;11 páginas: /producto/1 ... /producto/11&#xa;Acceso desde catálogo, categorías y mapa" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1"><mxGeometry x="430" y="380" width="320" height="105" as="geometry"/></mxCell>
+        <mxCell id="arts" value="NIVEL 2 · ARTESANOS&#xa;Taller de Cerámica Andina&#xa;Tejidos del Austro · Manos de Chordeleg&#xa;/artesano/[slug]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="900" y="380" width="330" height="105" as="geometry"/></mxCell>
+        <mxCell id="edge1" value="MENÚ / TARJETAS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" edge="1" parent="1" source="home" target="catalog"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="edge2" value="MENÚ / PIE" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" edge="1" parent="1" source="home" target="info"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="edge3" value="BARRA LATERAL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" edge="1" parent="1" source="catalog" target="cats"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="edge4" value="TARJETAS / MAPA" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" edge="1" parent="1" source="catalog" target="prods"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="edge5" value="SECCIÓN NUESTROS ARTESANOS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" edge="1" parent="1" source="home" target="arts"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
